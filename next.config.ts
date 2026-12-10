@@ -5,8 +5,9 @@ const nextConfig: NextConfig = {
   output: "export",
   // No Next.js image server in a static export.
   images: { unoptimized: true },
-  // Don't write AGENTS.md on `next dev`.
+  // Don't write AGENTS.md on `next dev`: neither its rules nor its upgrade reminders.
   agentRules: false,
+  experimental: { agentUpgrade: false },
   turbopack: {
     rules: {
       "*.css": {
