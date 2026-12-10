@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "oxlint --deny-warnings"
+    "lint": "oxlint --deny-warnings",
+    "og-image": "node scripts/og-image.mjs"
   },
   "dependencies": {
     "next": "^16.5.1",
