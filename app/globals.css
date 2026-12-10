@@ -39,6 +39,9 @@
   --text-b4--line-height: calc(17 / 12);
 
   --container-site: 90rem;
+
+  /* 360px: narrower phones get the smallest buttons. */
+  --breakpoint-xs: 22.5rem;
 }
 
 @custom-variant hocus (&:hover, &:focus-visible);

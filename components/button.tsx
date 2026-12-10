@@ -3,9 +3,10 @@ import type { ComponentProps, ReactNode } from "react"
 
 type Variant = "primary" | "secondary"
 
-// joinmastodon.org's desktop buttons, at the same size on every screen: no icons, two colours, blurple-600 on hover.
+// joinmastodon.org's desktop buttons: no icons, two colours, blurple-600 on hover. Smaller on phones,
+// and smaller again under 360px, so Download and Documentation still fit side by side.
 const base =
-  "inline-flex h-16 w-max items-center justify-center gap-1 rounded-md border-2 px-6 text-center text-b1 font-semibold whitespace-nowrap transition-colors focus:outline-none disabled:pointer-events-none disabled:opacity-50"
+  "inline-flex h-12 w-max items-center justify-center gap-1 rounded-md border-2 px-3 text-center text-b3 font-semibold whitespace-nowrap transition-colors focus:outline-none disabled:pointer-events-none disabled:opacity-50 xs:px-4 xs:text-b2 sm:h-16 sm:px-6 sm:text-b1"
 
 const variants: Record<Variant, string> = {
   primary: "border-blurple-500 bg-blurple-500 text-white hocus:border-blurple-600 hocus:bg-blurple-600",

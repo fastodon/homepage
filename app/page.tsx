@@ -50,10 +50,15 @@ export default async function Home() {
       <section className="relative flex flex-1 items-center">
         <div className="container-site relative flex w-full flex-col items-center pt-28 pb-10 text-center md:pt-32 md:pb-28">
           <FastodonSymbol className="h-20 w-auto md:h-32" />
-          <h1 className="mt-8 text-h4 md:mt-10 font-extrabold text-balance md:text-h3">Mastodon, fully rewritten in Rust.</h1>
+          {/* Two lines, broken after "fully"; phones wrap there on their own. The space before the
+              break keeps the words apart where it's hidden. */}
+          <h1 className="mt-8 text-h4 md:mt-10 font-extrabold text-balance md:text-h3">
+            Mastodon, fully <br className="hidden sm:inline" />
+            rewritten in Rust.
+          </h1>
           <p className="mt-4 max-w-2xl text-b1 font-semibold tracking-[0.01em]">One binary, runs your server anywhere.</p>
-          {/* The download menu centres itself under this row. */}
-          <div id="download" className="relative mt-8 flex md:mt-10 scroll-mt-32 flex-wrap justify-center gap-4">
+          {/* The download menu centres itself on this row. */}
+          <div id="download" className="relative mt-8 flex md:mt-10 scroll-mt-32 flex-wrap justify-center gap-3 sm:gap-4">
             <ReleaseProvider initial={release}>
               <DownloadMenu />
             </ReleaseProvider>

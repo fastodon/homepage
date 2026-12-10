@@ -11,8 +11,9 @@ type Registry = keyof typeof images
 type Item = { key: string; label: string; href?: string; copy?: string; mine?: boolean }
 
 const REGISTRY_NAMES: Record<Registry, string> = { ghcr: "GHCR", dockerHub: "Docker Hub" }
+// flex-wrap: on the narrowest phones the "This device" badge drops under its label, so the menu fits.
 const item =
-  "flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-b3 font-semibold whitespace-nowrap focus:bg-blurple-500/10 focus:text-blurple-600 focus:outline-none aria-disabled:cursor-default aria-disabled:text-gray-2 aria-disabled:focus:bg-gray-5"
+  "flex w-full flex-wrap items-center gap-2 rounded-md px-3 py-2 text-left text-b3 font-semibold whitespace-nowrap focus:bg-blurple-500/10 focus:text-blurple-600 focus:outline-none aria-disabled:cursor-default aria-disabled:text-gray-2 aria-disabled:focus:bg-gray-5"
 
 /**
  * One Download button. It opens a menu (the WAI-ARIA menu button pattern) with a column
@@ -92,11 +93,11 @@ export function DownloadMenu() {
         {/* The release the menu offers, set off by a thin divider. Before the first one, just "Download". */}
         {release && (
           <>
-            <span aria-hidden className="mx-3 h-6 w-px bg-white/40" />
+            <span aria-hidden className="mx-2 h-5 w-px bg-white/40 sm:mx-3 sm:h-6" />
             {release.tag}
           </>
         )}
-        <svg aria-hidden viewBox="0 0 20 20" className={`size-5 transition-transform ${open ? "rotate-180" : ""}`}>
+        <svg aria-hidden viewBox="0 0 20 20" className={`size-4 transition-transform sm:size-5 ${open ? "rotate-180" : ""}`}>
           <path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
@@ -113,7 +114,9 @@ export function DownloadMenu() {
             const to = e.relatedTarget as Node | null
             if (!to || (!e.currentTarget.contains(to) && to !== button.current)) setOpen(false)
           }}
-          className="absolute top-full left-1/2 z-30 mt-3 grid w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 grid-cols-[repeat(2,auto)] gap-x-1 gap-y-2 rounded-xl bg-white p-2 text-left text-black sm:grid-cols-[repeat(5,auto)]"
+          // No top: it stays where it would be in the flow, right under the button even when the
+          // row wraps, while left-1/2 centres it on the whole row.
+          className="absolute left-1/2 z-30 mt-3 grid w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 grid-cols-[repeat(2,auto)] gap-x-1 gap-y-2 rounded-xl bg-white p-2 text-left text-black sm:grid-cols-[repeat(5,auto)]"
         >
           {groups.map((g, gi) => (
             // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a menu's groups have no HTML element

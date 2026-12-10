@@ -24,6 +24,27 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#1d0023" }
 
+/**
+ * On desktop, when the page is a little taller than the screen, crop the extra off the top
+ * instead of scrolling: the view you'd get scrolled to the bottom. It stops short of the header
+ * logo; past that the page scrolls as usual. Runs before the first paint, then again once the
+ * font has loaded and on every resize. Phones are left alone, as their toolbars change the height.
+ */
+const cropTop = `(() => {
+  const style = document.head.appendChild(document.createElement("style"))
+  const fit = () => {
+    style.textContent = ""
+    const page = document.documentElement
+    const over = page.scrollHeight - page.clientHeight
+    const room = document.querySelector("header svg").getBoundingClientRect().top + scrollY
+    const desktop = matchMedia("(min-width: 48rem)").matches
+    if (desktop && over > 0 && over <= room) style.textContent = "body{margin-top:-" + over + "px}"
+  }
+  fit()
+  document.fonts.ready.then(fit)
+  addEventListener("resize", fit)
+})()`
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={manrope.variable}>
@@ -36,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-nightshade-900/25" />
         {children}
         <SiteFooter />
+        <script dangerouslySetInnerHTML={{ __html: cropTop }} />
       </body>
     </html>
   )
