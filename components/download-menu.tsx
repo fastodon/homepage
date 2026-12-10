@@ -115,8 +115,9 @@ export function DownloadMenu() {
             if (!to || (!e.currentTarget.contains(to) && to !== button.current)) setOpen(false)
           }}
           // No top: it stays where it would be in the flow, right under the button even when the
-          // row wraps, while left-1/2 centres it on the whole row.
-          className="absolute left-1/2 z-30 mt-3 grid w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 grid-cols-[repeat(2,auto)] gap-x-1 gap-y-2 rounded-xl bg-white p-2 text-left text-black sm:grid-cols-[repeat(5,auto)]"
+          // row wraps, while left-1/2 centres it on the whole row. Columns: 2, then 3 from xs (three
+          // need 296px plus the margins; phones never show the badge), then all 5 from sm.
+          className="absolute left-1/2 z-30 mt-3 grid w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 grid-cols-[repeat(2,auto)] gap-x-1 gap-y-2 rounded-xl bg-white p-2 text-left text-black xs:grid-cols-[repeat(3,auto)] sm:grid-cols-[repeat(5,auto)]"
         >
           {groups.map((g, gi) => (
             // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a menu's groups have no HTML element
@@ -160,7 +161,7 @@ export function DownloadMenu() {
   )
 }
 
-/** A column per system; Linux is split into glibc and fully static builds. */
+/** A column per system; Linux is split into glibc and musl builds. */
 function columns(release: Release | null, recommended: Platform | null): { label: string; items: Item[] }[] {
   const builds = (match: (p: Platform) => boolean): Item[] =>
     PLATFORMS.filter(match).map((p) => ({
@@ -171,7 +172,7 @@ function columns(release: Release | null, recommended: Platform | null): { label
     }))
   return [
     { label: "Linux", items: builds((p) => p.os === "linux" && p.libc === "glibc") },
-    { label: "Linux, static", items: builds((p) => p.libc === "musl") },
+    { label: "Linux (musl)", items: builds((p) => p.libc === "musl") },
     { label: "macOS", items: builds((p) => p.os === "macos") },
     { label: "Windows", items: builds((p) => p.os === "windows") },
     {

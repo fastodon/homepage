@@ -23,8 +23,8 @@ export const PLATFORMS: Platform[] = [
   { id: "linux-musl-x86_64", os: "linux", arch: "x86_64", libc: "musl", label: "x86-64", ext: "tar.gz" },
   { id: "linux-musl-aarch64", os: "linux", arch: "aarch64", libc: "musl", label: "ARM64", ext: "tar.gz" },
   { id: "linux-musl-armv7", os: "linux", arch: "armv7", libc: "musl", label: "ARMv7", ext: "tar.gz" },
-  { id: "macos-aarch64", os: "macos", arch: "aarch64", label: "Apple silicon", ext: "tar.gz" },
-  { id: "macos-x86_64", os: "macos", arch: "x86_64", label: "Intel", ext: "tar.gz" },
+  { id: "macos-aarch64", os: "macos", arch: "aarch64", label: "ARM64", ext: "tar.gz" },
+  { id: "macos-x86_64", os: "macos", arch: "x86_64", label: "x86-64", ext: "tar.gz" },
   { id: "windows-x86_64", os: "windows", arch: "x86_64", label: "x64", ext: "zip" },
   { id: "windows-aarch64", os: "windows", arch: "aarch64", label: "ARM64", ext: "zip" },
 ]

@@ -40,7 +40,7 @@
 
   --container-site: 90rem;
 
-  /* 360px: narrower phones get the smallest buttons. */
+  /* 360px: narrower phones get the smallest buttons and a two-column download menu. */
   --breakpoint-xs: 22.5rem;
 }
 
