@@ -4,7 +4,7 @@ import { FastodonLogo } from "./logo"
 
 /**
  * Floats over the dark hero, well down from the top of the screen in a 6rem bar (5.625rem on
- * phones), as on joinmastodon.org. The hero already has Download, Documentation and Source code
+ * phones), as on joinmastodon.org. The hero already has Download, Documentation, Demo and Source
  * buttons, so the header carries only the GitHub mark.
  */
 export function SiteHeader() {

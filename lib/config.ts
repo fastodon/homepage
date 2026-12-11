@@ -6,6 +6,7 @@
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://fastodon.org").replace(/\/$/, "")
 export const docsUrl = (process.env.NEXT_PUBLIC_DOCS_URL || "https://docs.fastodon.org").replace(/\/$/, "")
+export const demoUrl = "https://demo.fastodon.org"
 
 export const github = {
   url: "https://github.com/fastodon/fastodon",

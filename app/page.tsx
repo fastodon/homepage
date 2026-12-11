@@ -3,7 +3,7 @@ import { DownloadMenu } from "@/components/download-menu"
 import { SiteHeader } from "@/components/header"
 import { FastodonSymbol } from "@/components/logo"
 import { ReleaseProvider } from "@/components/release-context"
-import { docsUrl, github, siteUrl } from "@/lib/config"
+import { demoUrl, docsUrl, github, siteUrl } from "@/lib/config"
 import { fetchLatestRelease, type ReleaseState } from "@/lib/release"
 import type { Metadata } from "next"
 
@@ -33,6 +33,9 @@ const jsonLd = (release: ReleaseState) => ({
   ],
 })
 
+/** Two buttons that wrap together, so the row breaks 2 + 2, never 3 + 1. */
+const pair = "flex flex-wrap justify-center gap-3 sm:gap-4"
+
 export default async function Home() {
   // Asked once at build time so the menu has content without JavaScript; the browser asks again on load.
   const release = await fetchLatestRelease()
@@ -59,15 +62,22 @@ export default async function Home() {
           <p className="mt-4 max-w-2xl text-b1 font-semibold tracking-[0.01em]">One binary, runs your server anywhere.</p>
           {/* The download menu centres itself on this row. */}
           <div id="download" className="relative mt-8 flex md:mt-10 scroll-mt-32 flex-wrap justify-center gap-3 sm:gap-4">
-            <ReleaseProvider initial={release}>
-              <DownloadMenu />
-            </ReleaseProvider>
-            <ButtonLink href={docsUrl} variant="secondary">
-              Documentation
-            </ButtonLink>
-            <ButtonLink href={github.url} variant="secondary">
-              Source code
-            </ButtonLink>
+            <div className={pair}>
+              <ReleaseProvider initial={release}>
+                <DownloadMenu />
+              </ReleaseProvider>
+              <ButtonLink href={docsUrl} variant="secondary">
+                Documentation
+              </ButtonLink>
+            </div>
+            <div className={pair}>
+              <ButtonLink href={demoUrl} variant="secondary">
+                Demo
+              </ButtonLink>
+              <ButtonLink href={github.url} variant="secondary">
+                Source
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </section>
