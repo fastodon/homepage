@@ -1,1 +1,1 @@
-Fastodon: Mastodon, fully rewritten in Rust. One binary, runs your server anywhere.
+Fastodon: Mastodon, fully ported to Rust. One binary, runs your server anywhere.

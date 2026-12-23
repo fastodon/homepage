@@ -16,8 +16,8 @@ export const github = {
 /** The newest release and its downloads. Overridable to preview the download menu against a mock release. */
 export const latestReleaseUrl = process.env.NEXT_PUBLIC_RELEASE_API_URL || "https://api.fastodon.org/releases/latest"
 
-/** Images pushed by .github/workflows/docker.yml (linux/amd64 and linux/arm64). */
+/** The registry pages of the images .github/workflows/docker.yml pushes (linux/amd64 and linux/arm64). */
 export const images = {
-  ghcr: { name: "ghcr.io/fastodon/fastodon" },
-  dockerHub: { name: "fastodon/fastodon" },
+  ghcr: "https://github.com/fastodon/fastodon/pkgs/container/fastodon",
+  dockerHub: "https://hub.docker.com/r/fastodon/fastodon",
 }

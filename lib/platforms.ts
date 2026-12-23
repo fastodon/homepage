@@ -1,6 +1,6 @@
 /**
  * The ten builds .github/workflows/release.yml publishes, named
- * fastodon-<tag>-<id>.tar.gz (.zip on Windows), each with a .sha256 beside it.
+ * fastodon-<tag>-<id>.tar.gz (.zip on Windows).
  */
 
 export type Os = "linux" | "macos" | "windows"

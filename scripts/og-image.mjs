@@ -68,7 +68,7 @@ const html = `<!doctype html>
 </svg>
 <div class="wrap">
   <svg class="wordmark" viewBox="0 0 210.39 40" fill="#fff"><path d="${WORDMARK}"/></svg>
-  <h1>Mastodon,<br>fully rewritten<br>in <em>Rust.</em></h1>
+  <h1>Mastodon,<br>fully ported<br>to <em>Rust.</em></h1>
   <p>One binary, runs your server anywhere.</p>
 </div>`
 

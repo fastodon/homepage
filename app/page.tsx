@@ -20,7 +20,7 @@ const jsonLd = (release: ReleaseState) => ({
     {
       "@type": "SoftwareApplication",
       name: "Fastodon",
-      description: "Mastodon, fully rewritten in Rust. One binary, runs your server anywhere.",
+      description: "Mastodon, fully ported to Rust. One binary, runs your server anywhere.",
       url: `${siteUrl}/`,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Linux, macOS, Windows",
@@ -57,7 +57,7 @@ export default async function Home() {
               break keeps the words apart where it's hidden. */}
           <h1 className="mt-8 text-h4 md:mt-10 font-extrabold text-balance md:text-h3">
             Mastodon, fully <br className="hidden sm:inline" />
-            rewritten in Rust.
+            ported to Rust.
           </h1>
           <p className="mt-4 max-w-2xl text-b1 font-semibold tracking-[0.01em]">One binary, runs your server anywhere.</p>
           {/* The download menu centres itself on this row. */}

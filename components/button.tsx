@@ -23,12 +23,12 @@ type ButtonLinkProps = Omit<ComponentProps<"a">, "href"> & {
   children: ReactNode
 }
 
-/** Internal paths go through next/link; absolute URLs are plain anchors. */
+/** Internal paths go through next/link; absolute URLs are plain anchors, opened in a new tab. */
 export function ButtonLink({ href, variant = "primary", className = "", children, ...rest }: ButtonLinkProps) {
   const cls = buttonClass(variant, className)
   if (/^https?:\/\//.test(href)) {
     return (
-      <a href={href} className={cls} {...rest}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls} {...rest}>
         {children}
       </a>
     )

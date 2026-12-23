@@ -3,7 +3,7 @@ import { PLATFORMS, type Platform } from "./platforms"
 
 type Build = { platform: Platform; url: string }
 
-/** `version` is the tag without its "v" (5.0.1 for v5.0.1), which is also the Docker image tag. */
+/** `version` is the tag without its "v" (5.0.1 for v5.0.1); the tag is also the Docker image tag. */
 export type Release = { version: string; tag: string; builds: Build[] }
 
 /** `none`: the API answered and there is no release yet. `unknown`: we could not ask. */

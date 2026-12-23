@@ -8,8 +8,8 @@ import "./globals.css"
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" })
 
-const title = "Fastodon: Mastodon, fully rewritten in Rust"
-const description = "The Mastodon server, fully rebuilt in Rust. One binary, runs anywhere. Free and open source."
+const title = "Fastodon: Mastodon, fully ported to Rust"
+const description = "The Mastodon server, fully ported to Rust. One binary, runs anywhere. Free and open source."
 
 // The share image comes from opengraph-image.png beside this file; X falls back to the Open Graph tags.
 export const metadata: Metadata = {

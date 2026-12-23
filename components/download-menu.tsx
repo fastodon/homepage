@@ -8,7 +8,7 @@ import { buttonClass } from "./button"
 import { useRelease } from "./release-context"
 
 type Registry = keyof typeof images
-type Item = { key: string; label: string; href?: string; copy?: string; mine?: boolean }
+type Item = { key: string; label: string; href?: string; newTab?: boolean; mine?: boolean }
 
 const REGISTRY_NAMES: Record<Registry, string> = { ghcr: "GHCR", dockerHub: "Docker Hub" }
 // flex-wrap: on the narrowest phones the "This device" badge drops under its label, so the menu fits.
@@ -25,7 +25,6 @@ export function DownloadMenu() {
   const button = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
-  const [copied, setCopied] = useState<string | null>(null)
 
   const release = state.kind === "release" ? state.release : null
   const groups = columns(release, recommended)
@@ -57,16 +56,6 @@ export function DownloadMenu() {
     if (keys[e.key]) {
       e.preventDefault()
       keys[e.key]()
-    }
-  }
-
-  async function copy(it: Item) {
-    try {
-      await navigator.clipboard.writeText(it.copy!)
-      setCopied(it.key)
-      setTimeout(() => setCopied(null), 1600)
-    } catch {
-      // Clipboard blocked: nothing else to do from a menu.
     }
   }
 
@@ -128,23 +117,16 @@ export function DownloadMenu() {
               {g.items.map((it) => {
                 const label = (
                   <>
-                    {copied === it.key ? "Copied" : it.label}
+                    {it.label}
                     {it.mine && <span className="rounded-full bg-blurple-500/10 px-2 py-0.5 text-b4 font-bold text-blurple-600">This device</span>}
                   </>
                 )
                 const common = { role: "menuitem", tabIndex: -1, className: item, "data-mine": it.mine || undefined }
                 if (it.href) {
                   return (
-                    <a key={it.key} href={it.href} onClick={() => close(false)} {...common}>
+                    <a key={it.key} href={it.href} target={it.newTab ? "_blank" : undefined} rel={it.newTab ? "noopener noreferrer" : undefined} onClick={() => close(false)} {...common}>
                       {label}
                     </a>
-                  )
-                }
-                if (it.copy) {
-                  return (
-                    <button key={it.key} type="button" onClick={() => copy(it)} title={it.copy} {...common}>
-                      {label}
-                    </button>
                   )
                 }
                 return (
@@ -180,7 +162,8 @@ function columns(release: Release | null, recommended: Platform | null): { label
       items: (Object.keys(images) as Registry[]).map((r) => ({
         key: r,
         label: REGISTRY_NAMES[r],
-        copy: release ? `docker pull ${images[r].name}:${release.version}` : undefined,
+        href: images[r],
+        newTab: true,
       })),
     },
   ]
